@@ -7,8 +7,6 @@
     "directory": ".output/public",
     "binding": "ASSETS"
   },
-  {
     // ...le chiavi che hai già (name, compatibility_date, ecc.)
     "previews": {}
-  }
 }
