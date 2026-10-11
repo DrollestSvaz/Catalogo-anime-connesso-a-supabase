@@ -12,9 +12,13 @@
   "dependencies": {
     "@nuxtjs/supabase": "^2.0.10",
     "@supabase/supabase-js": "^2.117.3",
+    "@vite-pwa/nuxt": "^1.1.1",
     "dotenv": "^18.0.7",
     "nuxt": "^4.6.1",
     "vue": "^3.5.43",
     "vue-router": "^5.3.1"
+  },
+  "devDependencies": {
+    "@vite-pwa/assets-generator": "^1.0.4"
   }
 }
