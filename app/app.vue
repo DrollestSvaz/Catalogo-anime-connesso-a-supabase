@@ -1,19 +1,65 @@
 <script setup lang="ts">
+import 'assets/main.css'
 import type { Database } from '../types/database.types'
 
+// const value = reactive({value: ''})
+const loading = ref<boolean>(false)
+// const listaOpere = ref([])
+
+
+
+let value = '';
 const client = useSupabaseClient<Database>()
-const { data: opere } = await useAsyncData('opere', async () => {
-  const { data } = await client
-      .from('anime')
-      .select('*, id_opera(*), studio(*)')
-      .limit(10)
-  return data
+const { data: opere, refresh, status } = await useAsyncData('opere', async () => {
+  if (value !== '') {
+    const { data } = await client
+        .from('anime')
+        .select('id_anime, image:"Immagine-Position", id_opera!inner(*)')
+        .limit(12)
+        .ilike("id_opera.titolo_originale", `%${value}%`)
+    return data
+  } else {
+    const { data } = await client
+        .from('anime')
+        .select('id_anime, image:"Immagine-Position", id_opera!inner(*)' )
+        .limit(12)
+    console.log(data)
+    return data
+  }
+
 })
+
+  async function handleClick(){
+    await refresh();
+  }
 </script>
 
 <template>
-  <pre>{{ opere }}</pre>
+  <div class="mainBody">
+    <div class="HeadStringBrowse">Browse Anime</div>
+    <div class="formDiv">
+      <input type="text" placeholder="Anime Title" class="inputText" v-model="value" @input="handleClick"/>
+<!--      <input type="button" value="Submit" class="submitButton" @click.prevent="handleClick" />-->
+    </div>
+    <div class="list">
+      <template v-if="status === 'pending'">
+        <div class="media-card" v-for="n in 10" :key="n">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-title"></div>
+        </div>
+      </template>
+
+      <template v-else>
+        <div class="media-card" v-for="dato in opere" :key="dato['id_anime']">
+          <img :src="dato.image" alt="">
+          <p class="titolo">{{ dato.id_opera.titolo_originale }}</p>
+        </div>
+      </template>
+    </div>
+
+  </div>
 </template>
+
 
 
 
