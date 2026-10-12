@@ -1,11 +1,17 @@
+<style scoped>
+@import '~/assets/main.css'
+
+</style>
 <script setup lang="ts">
-import 'assets/main.css'
-import type { Database } from '../types/database.types'
+import type { Database } from '../../types/database.types.ts'
 
 // const value = reactive({value: ''})
 const loading = ref<boolean>(false)
-// const listaOpere = ref([])
 
+
+// const listaOpere = ref([])
+const user = useSupabaseUser();
+// console.log(user);
 
 
 let value = '';
@@ -23,7 +29,7 @@ const { data: opere, refresh, status } = await useAsyncData('opere', async () =>
         .from('anime')
         .select('id_anime, image:"Immagine-Position", id_opera!inner(*)' )
         .limit(12)
-    console.log(data)
+    // console.log(data)
     return data
   }
 
@@ -32,6 +38,10 @@ const { data: opere, refresh, status } = await useAsyncData('opere', async () =>
   async function handleClick(){
     await refresh();
   }
+
+  function call() {
+    console.log('click')
+  }
 </script>
 
 <template>
@@ -39,6 +49,17 @@ const { data: opere, refresh, status } = await useAsyncData('opere', async () =>
     <div class="HeadStringBrowse">Browse Anime</div>
     <div class="formDiv">
       <input type="text" placeholder="Anime Title" class="inputText" v-model="value" @input="handleClick"/>
+      <div v-if="!user" class="loginButton">
+        <img src="../assets/login-svgrepo-com.svg" class="svg" alt="" @click.prevent="() => navigateTo('/login')">
+      </div>
+      <div class="addButton" v-else>
+        <img src="../assets/add-square-svgrepo-com.svg" class="svg" alt="" @click.prevent="call">
+      </div>
+<!--      <input v-if="!user" class="loginButton" type="button" value="../s" @click.prevent="() => {-->
+<!--        navigateTo('/login')-->
+<!--      }">-->
+<!--      <input v-else type="button" class="addButton" value="+" @click.prevent="call">-->
+
 <!--      <input type="button" value="Submit" class="submitButton" @click.prevent="handleClick" />-->
     </div>
     <div class="list">

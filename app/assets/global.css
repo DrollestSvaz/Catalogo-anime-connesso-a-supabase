@@ -1,0 +1,9 @@
+:root {
+    --color-shadow-blue: 103, 132, 187;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #ececec;
+}
