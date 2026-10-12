@@ -19,10 +19,9 @@
     min-width: 95vw;
 }
 
-.inputText{
+.inputText, .loginButton, .addButton, .svg{
     padding: 0.8rem 2rem;
     border: none;
-
     border-radius: 5px;
     background-color: white;
     box-shadow: 0 14px 30px rgba(var(--color-shadow-blue), .1), 0 4px 4px rgba(var(--color-shadow-blue), .04);
@@ -31,20 +30,32 @@
 .inputText:focus{
     outline: none;
 }
+.loginButton, .addButton, .svg{
+    flex: 1;
+    font-weight: 800;
+    padding: 0;
+    width: 3rem;
 
-.submitButton{
-    padding: 10px;
-    border: 2px solid lightgray;
-    border-radius: 10px;
-    background-color: lightgray;
-    color: white;
+
 }
+.loginButton{
+    background-color: darkblue;
+    display: grid;
+    place-items: center;
+}
+
+.addButton{
+    background-color: lightseagreen;
+    display: grid;
+    place-items: center;
+}
+
 
 .formDiv{
     display: flex;
+    gap: 0.8rem;
     justify-content: center;
-    align-items: center;
-    gap: 10px;
+    align-items: stretch;
 }
 
 .list{
@@ -117,4 +128,9 @@ body{
 .media-card img{
     background-color: #dfe3e7;
     object-fit: cover;
+}
+
+.svg{
+    width: 24px;
+    background: transparent;
 }
