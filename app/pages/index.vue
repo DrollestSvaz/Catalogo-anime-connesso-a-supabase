@@ -19,15 +19,15 @@ const client = useSupabaseClient<Database>()
 const { data: opere, refresh, status } = await useAsyncData('opere', async () => {
   if (value !== '') {
     const { data } = await client
-        .from('anime')
-        .select('id_anime, image:"Immagine-Position", id_opera!inner(*)')
+        .from('group_anime')
+        .select('id_anime, titolo_originale, image')
         .limit(12)
-        .ilike("id_opera.titolo_originale", `%${value}%`)
+        .ilike("titolo_originale", `%${value}%`)
     return data
   } else {
     const { data } = await client
-        .from('anime')
-        .select('id_anime, image:"Immagine-Position", id_opera!inner(*)' )
+        .from('group_anime')
+        .select('id_anime, titolo_originale, image' )
         .limit(12)
     // console.log(data)
     return data
@@ -73,7 +73,7 @@ const { data: opere, refresh, status } = await useAsyncData('opere', async () =>
       <template v-else>
         <div class="media-card" v-for="dato in opere" :key="dato['id_anime']">
           <img :src="dato.image" alt="">
-          <p class="titolo">{{ dato.id_opera.titolo_originale }}</p>
+          <p class="titolo">{{ dato.titolo_originale }}</p>
         </div>
       </template>
     </div>

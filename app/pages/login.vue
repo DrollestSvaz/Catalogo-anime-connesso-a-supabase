@@ -33,7 +33,7 @@ async function login() {
 
       </div>
       <div class="inputText">
-        <input type="text" placeholder="Email Address" v-model="email" />
+        <input type="email" placeholder="Email Address" v-model="email" />
         <input type="password" placeholder="Password" v-model="password" />
       </div>
       <div class="bu">
