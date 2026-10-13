@@ -11,7 +11,7 @@
 
 .miniPage{
     position: relative;
-    width: 90%;
+    width: 20rem;
     height: 40vh;
     display: flex;
     flex-direction: column;

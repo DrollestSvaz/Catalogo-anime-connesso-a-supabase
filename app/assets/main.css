@@ -30,13 +30,20 @@
 .inputText:focus{
     outline: none;
 }
-.loginButton, .addButton, .svg{
+.loginButton, .addButton, .svg, .compact_list, .open_list{
     flex: 1;
     font-weight: 800;
     padding: 0;
     width: 3rem;
 
 
+}
+
+.compact_list, .open_list{
+    display: grid;
+    place-items: center;
+    background-color: white;
+    border-radius: 5px;
 }
 .loginButton{
     background-color: darkblue;
