@@ -26,7 +26,7 @@ const { data: opere, refresh, status } = await useAsyncData('opere', async () =>
         image: d.image,
       }));
   } else {
-    let query = client
+    query = client
         .from('anime')
         .select(`id_anime, id_opera!inner(*), image:"Immagine-Position"`)
         .order('id_opera(titolo_originale)', { ascending: true })
@@ -43,10 +43,12 @@ const { data: opere, refresh, status } = await useAsyncData('opere', async () =>
         titolo: d.id_opera.titolo_originale,
         image: d.image,
       }));
+
+
+
   }
 
-  if (error) throw error
-  else return data
+
 }, {watch: [value, compact]})
 
 
