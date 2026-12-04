@@ -9,8 +9,8 @@ begin
     execute format('grant insert, update, delete on public.%I to authenticated', t);
 execute format(
         'create policy "scrittura proprietario" on public.%I for all to authenticated
-           using (auth.uid() = ''32e1280c-e0fa-40dd-b5c5-780b57a67906'')
-           with check (auth.uid() = ''32e1280c-e0fa-40dd-b5c5-780b57a67906'')',
+           using (auth.uid() = ''015c7974-e943-48f3-bdbd-5564e641a379'')
+           with check (auth.uid() = ''015c7974-e943-48f3-bdbd-5564e641a379'')',
         t
         );
 end loop;
